@@ -1,0 +1,36 @@
+/* Mähroboter im Garten mit Ladestation neben dem Beet. geraet.mae: true mäht, false steht, null nicht zugeordnet. */
+Object.assign(NAMEN,{maeher:'Der Mähroboter ist unterwegs'});
+Object.assign(ORT,{maeher:'garten'});
+ALLTAG.push('maeher');
+const MSTATION=[1512,482],MRAND=[1030,1850];
+/* Boden bei y=0, Fahrtrichtung rechts */
+class Maeher{
+  constructor(v){this.g=el('g',{},v);sd=251;this.g.innerHTML=`<g data-w>${[0,1,2,3].map(()=>'<path fill="#7f9a4a" stroke="#07090c" stroke-width="1.6" d="M-6 0Q-2 -7 7 -5Q2 2 -6 0Z"/>').join('')}</g><g data-k><ellipse cx="2" cy="3" rx="66" ry="10" fill="#050708" opacity=".6"/>`
+      +`<path d="M-58 -10Q-60 -38 -26 -42Q14 -48 44 -30Q60 -22 62 -8L56 0H-50Z" fill="#26282a" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>`+K('M-52 -14Q-54 -40 -24 -44Q14 -50 42 -32Q54 -24 57 -14Q0 -8 -52 -14Z','#b8562a',{licht:0,w:3,rand:[-2.6,2.2],rf:'#f0a060',innen:tusche([zacken([[-52,-34],[-52,-14]],[1,0],14,3.6,3),T(-30,-40,-6,-32,30,-34,2.2)])})+K('M-24 -44Q-18 -54 -4 -54Q10 -53 14 -46Q-4 -42 -24 -44Z','#3a3a38',{licht:0,w:2.4,rand:[-1.6,1.4]})
+      +`<circle cx="-34" cy="-9" r="15" fill="#17120f" stroke="${I}" stroke-width="3"/><circle cx="-34" cy="-9" r="6" fill="#8f988a" stroke="${I}" stroke-width="2"/><path data-r stroke="#8f988a" stroke-width="2.4"/><circle cx="40" cy="-4" r="7" fill="#17120f" stroke="${I}" stroke-width="2.4"/><circle data-l cx="46" cy="-22" r="3.4" fill="#a8e070" stroke="${I}" stroke-width="1.8"/></g>`;
+    const q=k=>this.g.querySelector(`[data-${k}]`);this.k=q('k');this.r=q('r');this.l=q('l');this.w=[...q('w').children];this.g.style.display='none';this.an=false}
+  zeichne(o,t,an){if(!!o!==this.an){this.an=!!o;this.g.style.display=o?'':'none'}if(!o)return;const s=(o.y-250)/350*.92;setz(this.g,'transform',`translate(${r1(o.x)} ${r1(o.y)}) scale(${(s*o.sx).toFixed(3)} ${s.toFixed(3)})`);setz(this.k,'transform',`translate(0 ${r1(an&&!o.halt?Math.sin(t*37)*.6:0)}) rotate(${r1(o.kipp||0)})`);const w=o.weg/13;setz(this.r,'d',[0,1,2].map(i=>{const a=w+i*2.094;return `M-34 -9L${r1(-34+12*Math.cos(a))} ${r1(-9+12*Math.sin(a))}`}).join(''));setz(this.l,'opacity',an?(t%1<.6?1:.3):.55);
+    this.w.forEach((e,i)=>{const q=(t*1.5+i/4)%1;setz(e,'transform',`translate(${r1(-54-q*40)} ${r1(-6-Math.sin(q*Math.PI)*18)}) rotate(${r1(q*300)}) scale(.8)`);setz(e,'opacity',an&&!o.halt?(1-q).toFixed(2):0)})}
+}
+const mischeVorMae=Film.prototype.mischeBeutel,bauenVorMae=Film.prototype.hausBauen,schrittVorMae=Film.prototype.hausSchritt,ruheVorMae=Film.prototype.ruhe,setzeVorMae=Film.prototype.setzeRaum;
+Object.assign(Film.prototype,{
+  hausBauen(){Object.assign(this,{maeBis:0,maeT:0,maeFuehrt:false,mae:{x:MSTATION[0],y:MSTATION[1],dir:-1,sx:-1,weg:0,heim:true}});const st=this.gMs=el('g',{}),b=el('g',{}),v=el('g',{}),A=nr,s=sd;nr=191000;this.svg.insertBefore(st,this.gF);this.svg.insertBefore(b,this.gF);this.svg.insertBefore(v,this.gF.nextSibling);sd=252;
+    st.innerHTML=`<g transform="translate(${MSTATION})">`+tusche('M-52 6Q0 -6 58 6L62 10H-56Z')+K('M-46 2H46L54 8H-52Z','#3a3a38',{licht:0,w:2.2,rand:[0,1.6]})+K('M34 4V-40Q34 -46 41 -46T48 -40V4Z','#59605a',{licht:0,w:2.6,rand:[-2.2,1.6],innen:tusche(zacken([[34,-38],[34,2]],[1,0],6,3,2.4))})+K('M22 -52Q42 -60 60 -50V-44H22Z','#b8562a',{licht:0,w:2.2,rand:[-1.4,1.6]})+`<circle data-l cx="41" cy="-32" r="3" fill="#a8e070" stroke="${I}" stroke-width="1.6"/></g>`;this.maeB=new Maeher(b);this.maeV=new Maeher(v);nr=A;sd=s;st.style.display='none';this.geraet.mae=null;const r=bauenVorMae.call(this);this.leer.rasenmaeher=true;return r},
+  maeLaeuft(){return this.geraet.mae===true||this.geraet.mae===null&&this.t<this.maeBis},
+  mischeBeutel(){const r=mischeVorMae.call(this),m=this.monat(),z=this.z;if(this.leer.rasenmaeher&&m>3&&m<11&&!z.regen&&!z.frost&&!z.nacht&&Math.random()<.6)r.splice(Math.floor(Math.random()*r.length),0,'maeher');return r},
+  setzeRaum(r){const o=this.mae;this.maeFuehrt=false;if(this.maeLaeuft()){o.x=wuerfel(1100,1800);o.y=wuerfel(562,600);o.heim=false;o.ziel=null}else{o.x=MSTATION[0];o.y=MSTATION[1];o.heim=true;o.ziel=null;o.dir=o.sx=-1}return setzeVorMae.call(this,r)},
+  /* Bahnen über den Rasen; endet die Arbeit, fährt er zur Station zurück */
+  hausSchritt(){schrittVorMae.call(this);const t=this.t,dt=klemm(t-this.maeT,0,.1),o=this.mae,f=this.f,da=this.r=='garten',an=this.maeLaeuft();this.maeT=t;const da2=da&&(an||this.maeFuehrt||jahreszeit(this.monat())!='winter');if(da2!==this.maeDa){this.maeDa=da2;this.gMs.style.display=da2?'':'none'}if(!da2){this.maeB.zeichne(null);this.maeV.zeichne(null);return}
+    if(!this.maeFuehrt){if(an){if(o.heim){o.heim=false;o.ziel=[MSTATION[0]-10,566]}else if(!o.ziel){const links=o.x>(MRAND[0]+MRAND[1])/2;o.ziel=[links?wuerfel(MRAND[0],1240):wuerfel(1640,MRAND[1]),wuerfel(558,602)]}}
+      else if(!o.heim){if(o.y>545&&Math.abs(o.x-MSTATION[0])>3)o.ziel=[MSTATION[0],Math.max(552,Math.min(o.y,570))];else o.ziel=MSTATION}
+      const Z=o.ziel;if(Z&&!(o.warte>t)){const dx=Z[0]-o.x,dy=Z[1]-o.y,l=Math.hypot(dx,dy*1.6),v=48*dt;if(l<=v||l<.5){o.x=Z[0];o.y=Z[1];if(Z===MSTATION)o.heim=true;o.ziel=null;o.warte=t+.8}else{if(an&&Math.abs(f.x-o.x)<96&&Math.abs(f.y-o.y)<30&&(f.x-o.x)*dx>0){o.ziel=[klemm(o.x-Math.sign(dx)*wuerfel(260,500),...MRAND),wuerfel(558,602)];o.warte=t+.7}else{o.x+=dx/l*v;o.y+=dy/l*v;o.weg+=v;if(Math.abs(dx)>4)o.dir=Math.sign(dx)}}}o.halt=!o.ziel||o.warte>t}
+    o.sx=Math.abs(o.dir-o.sx)<.02?o.dir:o.sx+(o.dir-o.sx)*Math.min(1,dt*7);if(Math.abs(o.sx)<.08)o.sx=.08*(o.dir||1);const vorn=o.y>f.y;this.maeB.zeichne(vorn?null:o,t,an);this.maeV.zeichne(vorn?o:null,t,an)},
+  maeFahr(x,y,tempo=70){const o=this.mae,a=[o.x,o.y],w=o.weg,d=Math.hypot(x-a[0],(y-a[1])*1.6)/tempo;if(Math.abs(x-a[0])>4)o.dir=x>a[0]?1:-1;o.halt=false;return this.tween(d,q=>{o.x=mix(a[0],x,q);o.y=mix(a[1],y,q);o.weg=w+q*d*tempo},gleich).then(()=>{o.halt=true})},
+  async maeher(){const f=this.f,o=this.mae,X=1236; // Mähroboter
+    if(this.z.regen)return this.garten();if(this.geraet.mae!==true)this.maeBis=this.t+260;await this.geh(X,526);f.dir=1;this.gesicht('ernst');this.nah(this.handy?1:1.06);await this.haltung('tasche',.7);
+    // Er kommt genau auf ihn zu und stößt an die Schuhe
+    this.maeFuehrt=true;o.heim=false;o.ziel=null;if(o.x<X+180||o.x>X+420)await this.maeFahr(X+300,Math.max(556,o.y),150);this.gesicht('rechts');await this.maeFahr(X+190,528,80);this.gesicht('runter');await this.maeFahr(X+88,528,62);
+    const stoss=async()=>{await this.tween(.14,q=>{o.kipp=-4*q});await this.tween(.2,q=>{o.kipp=-4*(1-q);o.x=mix(X+88,X+100,q)})};await stoss();await this.warte(.7);this.gesicht('halb');await this.warte(.8);this.gesicht('runter');await this.maeFahr(X+88,528,46);await stoss();await this.warte(.6);if(this.melde)this.melde(NAMEN.maeher,'ausweichen');if(this.geraet.mae===true)this.fertig('maeher');
+    this.gesicht('ernst');await this.warte(1.1);await this.geh(X-74,522);f.dir=1;await this.haltung('schraenk',.8);this.gesicht('runter');await this.warte(.3);o.dir=-1;await this.maeFahr(X-6,550,60);this.neben(this.maeFahr(X-200,556,60).then(()=>{this.maeFuehrt=false}));this.gesicht('links');await this.warte(2.4);this.gesicht('halb');await this.warte(1.8);this.gesicht('ernst');this.nah(1);await this.haltung('steh',.7)}
+});
+Film.prototype.ruhe=function(){ruheVorMae.call(this);this.maeFuehrt=false;this.mae.kipp=0};
