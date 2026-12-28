@@ -61,6 +61,7 @@ Das Besondere: Du verbindest die Karte mit den Geräten, die du wirklich hast. D
 | 📬 Post oder ein Paket ist da | Er holt es herein, das Paket untersucht er mit der Lupe |
 | 🗑️ Morgen kommt die Müllabfuhr | Er bringt am Abend davor die Tonne hinaus |
 | 🌧️ Es regnet, und ein Fenster ist offen | Er macht es im Bild zu |
+| 💨 Die Luft wird schlecht (CO2) | Er hustet und öffnet in diesem Raum das Fenster, bis die Luft wieder gut ist |
 | ⛈️ Unwetterwarnung | Er prüft Tür und Fenster und zündet eine Kerze an |
 | 📷 Die Kamera meldet Bewegung | Er sieht auf seinem Monitor nach |
 | 🌙 Nachts bewegt sich draußen etwas | Er löscht das Licht und schaut hinaus |
@@ -256,6 +257,8 @@ Bei Feldern mit * kannst du mehrere Entitäten eintragen.
 | `fenster` * | binary_sensor | |
 | `kamera` * | binary_sensor, event | höchstens alle 30 Minuten |
 | `bewegung` * | binary_sensor, event | nur nachts, höchstens alle 15 Minuten |
+| `co2_1`, `co2_2` | sensor (CO2, ppm) | Raum dazu mit `co2_1_raum` und `co2_2_raum` wählen |
+| `luft_husten`, `luft_fenster` | Zahl in ppm | Ab wann er hustet (1000) und ab wann er lüftet (1400) |
 | `wetter` | weather | |
 | `sonne` | sun | Tag und Nacht, Standard `sun.sun` |
 
@@ -293,7 +296,7 @@ Dingo Noir ist eine Verbeugung vor „Johnny Castaway“, aber kein Nachbau und 
 
 Someone rings your doorbell, and he walks to the door. Your robot vacuum starts, and he lifts his feet on the sofa. The washing machine finishes, and he unloads it. When nothing happens he makes coffee, plays a record or broods over his case. There are twelve rooms, nine optional pets, live weather in the windows and decorations for Christmas, New Year's Eve, Carnival, Easter and Halloween.
 
-- **Connects to your real devices:** doorbell, lights, people, TV, music, vacuum, washer, dryer, dishwasher, printers, heating, mail, parcels, waste collection, weather warnings, windows, cameras, garage door and more. Every field is optional.
+- **Connects to your real devices:** doorbell, lights, people, TV, music, vacuum, washer, dryer, dishwasher, printers, heating, mail, parcels, waste collection, weather warnings, windows, CO2 sensors, cameras, garage door and more. Every field is optional.
 - **Read-only:** the card never switches anything.
 - **Any size:** optionally, zoom and view follow the size of the dashboard tile.
 - **Local:** one JavaScript file, nothing is loaded from or sent to the internet.

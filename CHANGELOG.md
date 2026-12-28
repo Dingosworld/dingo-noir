@@ -1,5 +1,6 @@
 # Änderungsverlauf
 
+- 0.36.0: Zwei CO2-Fühler mit wählbarem Raum. Wird die Luft schlecht, hustet er, wird sie schlechter, öffnet er dort das Fenster. Beide Grenzen einstellbar
 - 0.35.0: Auf Wunsch folgt das Bild der Größe der Kachel; Hilfe bei „Sprache der Texte“ ergänzt
 - 0.34.0: Einstellungsfenster auch auf Englisch, folgt der Sprache von Home Assistant
 - 0.33.0: Sprache der Texte wählbar, Deutsch oder Englisch, alle 1332 Texte übertragen
